@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0912">
+  <title>LAST TIME — Mi registro personal</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <div class="logo">TU ESPACIO PERSONAL</div>
+      <h1>LAST <span>TIME</span></h1>
+      <p>Tu cronología. Tu tiempo. A tu manera.</p>
+    </header>
+
+    <!-- Contador principal -->
+    <section class="panel center hero" aria-live="polite">
+      <div class="eyebrow">Tiempo desde el último registro</div>
+      <div class="elapsed" id="days">—</div>
+      <div class="sub" id="since">Todavía no agregaste ningún registro</div>
+      <div class="clock">
+        <div class="unit"><strong id="hours">00</strong><small>Horas</small></div>
+        <div class="unit"><strong id="minutes">00</strong><small>Minutos</small></div>
+        <div class="unit"><strong id="seconds">00</strong><small>Segundos</small></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" id="showForm" type="button">＋ Nuevo registro</button>
+        <button class="btn secondary" id="quickNow" type="button">Registrar ahora</button>
+      </div>
+    </section>
+
+    <!-- Resumen / Estadísticas -->
+    <section class="stats-grid" aria-label="Resumen de registros">
+      <div class="stat-card">
+        <span class="stat-label">Total de registros</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Intervalo promedio</span>
+        <strong class="stat-value" id="statAvg">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Racha más larga</span>
+        <strong class="stat-value" id="statMax">—</strong>
+      </div>
+    </section>
+
+    <!-- Formulario crear / editar -->
+    <section class="panel" id="formPanel" hidden>
+      <div class="panel-head">
+        <h2 id="formTitle">Agregar un registro</h2>
+        <button class="btn ghost tiny" type="button" id="closeFormX" aria-label="Cerrar formulario">✕</button>
+      </div>
+      <form id="recordForm">
+        <input type="hidden" id="editId">
+        <div class="formgrid">
+          <div class="field">
+            <label for="date">Fecha</label>
+            <input id="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="time">Hora (opcional)</label>
+            <input id="time" type="time">
+          </div>
+          <div class="field wide">
+            <label for="person">Persona (nombre o apodo, opcional)</label>
+            <input id="person" maxlength="80" placeholder="Ej.: Iniciales o apodo">
+          </div>
+          <div class="field wide">
+            <label for="note">Nota personal (opcional)</label>
+            <textarea id="note" maxlength="500" placeholder="Un recuerdo o una nota breve…"></textarea>
+          </div>
+        </div>
+        <p class="hint" id="formHint">
+          Al guardar, este registro se guarda localmente en tu navegador sin necesidad de base de datos ni internet.
+        </p>
+        <div class="row" style="margin-top:16px">
+          <button class="btn primary" type="submit" id="submitBtn">Guardar registro</button>
+          <button class="btn secondary" type="button" id="cancel">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Historial y herramientas -->
+    <section class="panel">
+      <div class="history-head">
+        <div>
+          <h2 style="margin:0">Historial</h2>
+          <span class="count" id="count">0 registros</span>
+        </div>
+        <div class="toolbar">
+          <input id="searchInput" class="search" type="search" placeholder="Buscar por persona o nota…">
+        </div>
+      </div>
+
+      <div id="history">
+        <div class="empty">Todavía no hay registros. Cuando agregues uno, aparecerá aquí.</div>
+      </div>
+    </section>
+
+    <!-- Respaldo sin base de datos -->
+    <section class="panel backup-panel">
+      <div class="history-head">
+        <div>
+          <h2 style="margin:0">Respaldo y datos</h2>
+          <span class="count">Todo se guarda en este navegador (localStorage)</span>
+        </div>
+        <div class="row">
+          <button class="btn secondary tiny" type="button" id="exportBtn">Exportar JSON</button>
+          <label class="btn secondary tiny file-btn" for="importFile">Importar JSON</label>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button class="btn danger tiny" type="button" id="clearAllBtn">Borrar todo</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">LAST TIME · Sin base de datos, tus datos se guardan únicamente en este navegador.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
